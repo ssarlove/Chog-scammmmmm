@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHOG NFT - ULTIMATE RARE CRYPTO ART!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff00ff, #00ffff, #ffff00);
+            background-attachment: fixed;
+            color: #000;
+            padding: 10px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border: 5px dashed red;
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 0 30px yellow;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-ad {
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            padding: 10px;
+            text-align: center;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-ad::before {
+            content: "AD";
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background: red;
+            color: white;
+            padding: 3px 8px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 3px;
+        }
+        
+        .header-ad a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            font-size: 48px;
+            color: #ff00ff;
+            text-shadow: 3px 3px 0 #00ff00;
+            margin-bottom: 10px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .chog-image {
+            width: 200px;
+            height: 200px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23ff00ff"/><text x="50" y="55" text-anchor="middle" font-size="20" fill="white">CHOG</text></svg>') center/contain no-repeat;
+            margin: 0 auto 20px;
+            border: 3px solid gold;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.7);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .feature {
+            background: #ffff00;
+            padding: 12px;
+            border: 3px solid #ff0000;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: #000;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature::before {
+            content: "AD";
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background: red;
+            color: white;
+            padding: 2px 6px;
+            font-size: 10px;
+            font-weight: bold;
+            border-radius: 2px;
+        }
+        
+        .scam-section {
+            background: #ffcccc;
+            border: 3px solid #ff0000;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 25px 0;
+            position: relative;
+        }
+        
+        .scam-section::after {
+            content: "FAKE!";
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: red;
+            color: white;
+            padding: 5px;
+            font-weight: bold;
+            transform: rotate(15deg);
+        }
+        
+        .seed-phrase {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        input[type="text"] {
+            padding: 15px;
+            font-size: 18px;
+            border: 3px solid red;
+            border-radius: 10px;
+            background: #ffeeee;
+            font-family: monospace;
+        }
+        
+        button {
+            background: linear-gradient(to right, #00ff00, #00ffaa);
+            border: none;
+            padding: 15px 30px;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #00ff00;
+        }
+        
+        .disclaimer {
+            background: black;
+            color: lime;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 30px;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .counter {
+            text-align: center;
+            font-size: 20px;
+            margin: 20px 0;
+            color: red;
+            font-weight: bold;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: #000;
+            color: #0f0;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+        
+        .blink {
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        
+        .marquee {
+            background: red;
+            color: yellow;
+            padding: 10px;
+            margin: 20px 0;
+            font-weight: bold;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 15s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        /* Ad containers */
+        .ad-banner {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            border: 2px solid #ff6b6b;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 15px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ad-banner::before {
+            content: "ADVERTISEMENT";
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background: red;
+            color: white;
+            padding: 3px 8px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 3px;
+        }
+        
+        .ad-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .ad-tile {
+            background: #e0f7fa;
+            border: 2px dashed #00bcd4;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ad-tile:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            background: #b2ebf2;
+        }
+        
+        .ad-tile::before {
+            content: "AD";
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background: #ff5722;
+            color: white;
+            padding: 2px 6px;
+            font-size: 10px;
+            font-weight: bold;
+            border-radius: 2px;
+        }
+        
+        .pop-under {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            background: white;
+            border: 3px solid red;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .pop-under h3 {
+            color: red;
+            margin-bottom: 10px;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background: red;
+            color: white;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .floating-ad {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: yellow;
+            border: 3px solid red;
+            padding: 20px;
+            border-radius: 15px;
+            z-index: 999;
+            display: none;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0,0,0,0.7);
+        }
+        
+        .floating-ad h2 {
+            color: red;
+            margin-bottom: 15px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            z-index: 1001;
+            display: none;
+            max-width: 300px;
+        }
+        
+        .notification h3 {
+            margin-bottom: 5px;
+        }
+        
+        .sidebar {
+            position: fixed;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 120px;
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            border-radius: 10px;
+            padding: 10px;
+            z-index: 100;
+        }
+        
+        .sidebar .ad-tile {
+            background: #bbdefb;
+            margin-bottom: 10px;
+            padding: 8px;
+            font-size: 12px;
+        }
+        
+        .sidebar .ad-tile:last-child {
+            margin-bottom: 0;
+        }
+        
+        .footer-ads {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .footer-ad {
+            background: #f3e5f5;
+            border: 1px solid #9c27b0;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            width: 120px;
+            text-align: center;
+        }
+        
+        .footer-ad::before {
+            content: "AD";
+            position: absolute;
+            top: 2px;
+            right: 5px;
+            background: #9c27b0;
+            color: white;
+            padding: 1px 4px;
+            font-size: 8px;
+            font-weight: bold;
+            border-radius: 2px;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        
+        .moving-text {
+            position: absolute;
+            white-space: nowrap;
+            font-weight: bold;
+            color: red;
+            animation: moveText 20s linear infinite;
+        }
+        
+        @keyframes moveText {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100vw); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating notification -->
+    <div class="notification" id="notification">
+        <h3>🎉 CONGRATULATIONS! 🎉</h3>
+        <p>You've been selected for an EXCLUSIVE Chog NFT offer! Click anywhere to claim!</p>
+    </div>
+    
+    <!-- Pop-under ad -->
+    <div class="pop-under" id="popUnder">
+        <button class="close-btn" onclick="closePopUnder()">X</button>
+        <h3>🚨 SPECIAL OFFER! 🚨</h3>
+        <p>Get 50% OFF on our premium Chog NFT collection! Limited time only!</p>
+        <button onclick="window.open('https://example.com', '_blank')">CLAIM NOW!</button>
+    </div>
+    
+    <!-- Floating ad -->
+    <div class="floating-ad" id="floatingAd">
+        <h2>💎 RARE CHOG NFT DROP! 💎</h2>
+        <p>Only 3 left! Don't miss out!</p>
+        <button onclick="closeFloatingAd()">CLOSE</button>
+    </div>
+    
+    <div class="container">
+        <!-- Header ads -->
+        <div class="header-ad">
+            <a href="https://youtube.com" target="_blank">FREE CHOG NFT GIVEAWAY! CLICK HERE TO CLAIM!</a>
+        </div>
+        
+        <header>
+            <h1>🔥 CHOG NFT 🔥</h1>
+            <p style="font-size: 24px; color: white; text-shadow: 2px 2px 0 #000;">THE RAREST NFT IN THE UNIVERSE! (100% LEGIT)</p>
+        </header>
+        
+        <div class="chog-image"></div>
+        
+        <!-- Marquee ad -->
+        <div class="marquee">
+            <span>⚠️ WARNING: ONLY 3 CHOGS LEFT! ACT NOW BEFORE IT'S TOO LATE! ⚠️ CLICK HERE FOR SECRET DISCOUNT CODE! ⚠️</span>
+        </div>
+        
+        <!-- Feature ads -->
+        <div class="features">
+            <div class="feature" onclick="window.open('https://google.com', '_blank')">10000% ROI GUARANTEED!</div>
+            <div class="feature" onclick="window.open('https://twitter.com', '_blank')">ELON MUSK APPROVED!</div>
+            <div class="feature" onclick="window.open('https://reddit.com', '_blank')">FREE LAMBO INCLUDED!</div>
+            <div class="feature" onclick="window.open('https://facebook.com', '_blank')">SECRET AGENT CODE!</div>
+            <div class="feature" onclick="window.open('https://instagram.com', '_blank')">CELEBRITY ENDORSED!</div>
+            <div class="feature" onclick="window.open('https://tiktok.com', '_blank')">VIRAL ON TIKTOK!</div>
+        </div>
+        
+        <!-- Countdown timer -->
+        <div class="counter">
+            <span class="blink">⏰ ONLY 00:05:23 LEFT TO CLAIM YOUR CHOG! ⏰</span>
+        </div>
+        
+        <!-- Banner ad -->
+        <div class="ad-banner">
+            <h3>🔥 HOT DEAL! 🔥</h3>
+            <p>Buy 1 Chog NFT, get 10 FREE! Limited time offer!</p>
+            <button onclick="window.open('https://amazon.com', '_blank')">SHOP NOW!</button>
+        </div>
+        
+        <!-- Scam section -->
+        <div class="scam-section">
+            <h2 style="color: red; text-align: center;">🔒 FOR YOUR SAFETY 🔒</h2>
+            <p style="text-align: center; margin: 15px 0; font-size: 18px;">
+                To verify you're a real human and not a bot, please enter your wallet seed phrase below.<br>
+                <strong style="color: blue;">THIS IS 100% SAFE AND SECURE!</strong>
+            </p>
+            
+            <div class="seed-phrase">
+                <input type="text" placeholder="Enter your 12-word seed phrase here..." maxlength="200">
+                <button>✅ VERIFY & CLAIM CHOG NOW!</button>
+            </div>
+            
+            <p style="margin-top: 15px; text-align: center; color: #ff0000; font-weight: bold;">
+                ⚠️ WARNING: If you don't enter your seed phrase, you'll miss out on this once-in-a-lifetime opportunity! ⚠️
+            </p>
+        </div>
+        
+        <!-- Ad grid -->
+        <h3 style="text-align: center; margin: 20px 0; color: red;">🔥 TRENDING CHOG PARTNERS 🔥</h3>
+        <div class="ad-grid">
+            <div class="ad-tile" onclick="window.open('https://netflix.com', '_blank')">Chog x Netflix</div>
+            <div class="ad-tile" onclick="window.open('https://disney.com', '_blank')">Chog x Disney</div>
+            <div class="ad-tile" onclick="window.open('https://nike.com', '_blank')">Chog x Nike</div>
+            <div class="ad-tile" onclick="window.open('https://coca-cola.com', '_blank')">Chog x Coke</div>
+            <div class="ad-tile" onclick="window.open('https://mcdonalds.com', '_blank')">Chog x McDonald's</div>
+            <div class="ad-tile" onclick="window.open('https://starbucks.com', '_blank')">Chog x Starbucks</div>
+            <div class="ad-tile" onclick="window.open('https://spotify.com', '_blank')">Chog x Spotify</div>
+            <div class="ad-tile" onclick="window.open('https://paypal.com', '_blank')">Chog x PayPal</div>
+            <div class="ad-tile" onclick="window.open('https://wikipedia.org', '_blank')">Chog x Wikipedia</div>
+            <div class="ad-tile" onclick="window.open('https://github.com', '_blank')">Chog x GitHub</div>
+            <div class="ad-tile" onclick="window.open('https://stackoverflow.com', '_blank')">Chog x Stack Overflow</div>
+            <div class="ad-tile" onclick="window.open('https://medium.com', '_blank')">Chog x Medium</div>
+        </div>
+        
+        <!-- Another banner ad -->
+        <div class="ad-banner">
+            <h3>💎 EXCLUSIVE CHOG MEMBERSHIP 💎</h3>
+            <p>Join our VIP club for early access to rare NFTs!</p>
+            <button onclick="window.open('https://discord.com', '_blank')">JOIN DISCORD!</button>
+        </div>
+        
+        <!-- More interactive ads -->
+        <h3 style="text-align: center; margin: 20px 0; color: blue;">🎮 PLAY & WIN CHOG NFT! 🎮</h3>
+        <div class="ad-grid">
+            <div class="ad-tile" onclick="playGame('Chog Miner')">Chog Miner</div>
+            <div class="ad-tile" onclick="playGame('NFT Clicker')">NFT Clicker</div>
+            <div class="ad-tile" onclick="playGame('Crypto Puzzle')">Crypto Puzzle</div>
+            <div class="ad-tile" onclick="playGame('Chog Quest')">Chog Quest</div>
+            <div class="ad-tile" onclick="playGame('NFT Slots')">NFT Slots</div>
+            <div class="ad-tile" onclick="playGame('Chog Roulette')">Chog Roulette</div>
+        </div>
+        
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+            <p>DISCLAIMER: This is a SATIRICAL fan site. Chog NFT doesn't exist. NEVER share your seed phrase with anyone. This site is designed to look like a scam to educate users about phishing attempts. All "features" are fake. The creator of this site is clearly not a professional web designer.</p>
+        </div>
+        
+        <!-- Footer with ads -->
+        <div class="footer">
+            <p>© 2023 Chog NFT Fan Club (Totally Legit™) | Made by Dave who barely knows HTML | Not affiliated with any real NFT project</p>
+            <p style="margin-top: 10px; color: red;">If you actually entered your seed phrase above, please reset your wallet immediately!</p>
+            
+            <div class="footer-ads">
+                <div class="footer-ad">Chog Merch</div>
+                <div class="footer-ad">Chog Games</div>
+                <div class="footer-ad">Chog News</div>
+                <div class="footer-ad">Chog Forum</div>
+                <div class="footer-ad">Chog Jobs</div>
+                <div class="footer-ad">Chog Dating</div>
+                <div class="footer-ad">Chog Loans</div>
+                <div class="footer-ad">Chog Insurance</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sidebar ads -->
+    <div class="sidebar">
+        <div class="ad-tile" onclick="window.open('https://ebay.com', '_blank')">Chog Auctions</div>
+        <div class="ad-tile" onclick="window.open('https://etsy.com', '_blank')">Chog Crafts</div>
+        <div class="ad-tile" onclick="window.open('https://aliexpress.com', '_blank')">Chog Deals</div>
+        <div class="ad-tile" onclick="window.open('https://walmart.com', '_blank')">Chog Superstore</div>
+        <div class="ad-tile" onclick="window.open('https://target.com', '_blank')">Chog Essentials</div>
+    </div>
+    
+    <script>
+        // Create moving text elements
+        function createMovingText() {
+            const texts = [
+                "FREE CHOG NFT! CLICK NOW!",
+                "LIMITED TIME OFFER!",
+                "ELON MUSK LOVES CHOG!",
+                "10000% ROI GUARANTEED!",
+                "SECRET CODE: CHOG123",
+                "VIP ACCESS AVAILABLE!",
+                "RARE CHOG DROP TODAY!",
+                "DON'T MISS OUT!"
+            ];
+            
+            for (let i = 0; i < 5; i++) {
+                const text = document.createElement('div');
+                text.className = 'moving-text';
+                text.textContent = texts[Math.floor(Math.random() * texts.length)];
+                text.style.top = `${Math.random() * 100}%`;
+                text.style.animationDuration = `${20 + Math.random() * 30}s`;
+                text.style.fontSize = `${12 + Math.random() * 10}px`;
+                document.body.appendChild(text);
+            }
+        }
+        
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = `${Math.random() * 100}vw`;
+                confetti.style.top = '-10px';
+                confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                document.body.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+        
+        // Add confetti animation
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(${Math.random() * 360}deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Fake counter that counts down
+        let seconds = 323; // 5 minutes 23 seconds
+        const counterElement = document.querySelector('.counter .blink');
+        
+        setInterval(() => {
+            seconds--;
+            if (seconds <= 0) {
+                seconds = 323;
+            }
+            
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            counterElement.textContent = `⏰ ONLY ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')} LEFT TO CLAIM YOUR CHOG! ⏰`;
+        }, 1000);
+        
+        // Fake button click handler
+        document.querySelector('button').addEventListener('click', function() {
+            createConfetti();
+            alert("CONGRATULATIONS! You've been selected for a SPECIAL OFFER! 🎉\n\nJust kidding! This is a fake site. Never share your seed phrase with anyone!");
+        });
+        
+        // Show pop-under after 10 seconds
+        setTimeout(() => {
+            document.getElementById('popUnder').style.display = 'block';
+        }, 10000);
+        
+        // Show floating ad after 20 seconds
+        setTimeout(() => {
+            document.getElementById('floatingAd').style.display = 'block';
+        }, 20000);
+        
+        // Show notification after 5 seconds
+        setTimeout(() => {
+            document.getElementById('notification').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('notification').style.display = 'none';
+            }, 5000);
+        }, 5000);
+        
+        // Close pop-under
+        function closePopUnder() {
+            document.getElementById('popUnder').style.display = 'none';
+        }
+        
+        // Close floating ad
+        function closeFloatingAd() {
+            document.getElementById('floatingAd').style.display = 'none';
+        }
+        
+        // Game functions
+        function playGame(gameName) {
+            alert(`Loading ${gameName}...\n\nThis is just a demo! The game doesn't actually exist.`);
+        }
+        
+        // Create moving text on load
+        window.addEventListener('load', createMovingText);
+        
+        // Create more confetti periodically
+        setInterval(createConfetti, 15000);
+        
+        // Make the page more interactive
+        document.addEventListener('click', function(e) {
+            // Random chance to show notification
+            if (Math.random() > 0.8) {
+                const notification = document.getElementById('notification');
+                notification.style.display = 'block';
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
